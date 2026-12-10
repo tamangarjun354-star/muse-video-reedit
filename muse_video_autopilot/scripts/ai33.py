@@ -173,6 +173,21 @@ def tts(a):
             "words_per_minute": round(wpm), "transcript": tr_file, "credit_cost": task.get("credit_cost")}
 
 
+def _words(t):
+    import re
+    return re.findall(r"[\w\u0300-\u036f\u0483-\u0489\u0900-\u0963\u0966-\u097f'’]+", str(t).lower())
+
+
+def script_match(script, heard):
+    """share of the script's words that the voice says, in order (0-1)"""
+    import difflib
+    a, b = _words(script), _words(heard)
+    if not a or not b:
+        return 0.0
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    return sum(m.size for m in sm.get_matching_blocks()) / max(len(a), len(b))
+
+
 def stt(a):
     job = Path(a.job)
     audio = job / "voice.mp3"
@@ -220,11 +235,21 @@ def stt(a):
             if timing:
                 break
     keep = a.keep_script and (job / "script.txt").exists()
+    match = None
+    if keep and text and len(text.split()) >= 20:
+        # v6.1: the given script must be what the voice says, or every text and caption lands at the wrong moment
+        match = script_match((job / "script.txt").read_text(encoding="utf-8", errors="replace"), text)
+        if match < 0.75:
+            log(f"the row's Script matches only {match:.0%} of what the voice says: using the voice's own words")
+            (job / "script_given.txt").write_text((job / "script.txt").read_text(encoding="utf-8"), encoding="utf-8")
+            keep = False
     if not keep:
         if not text or len(text.split()) < 20:
             raise StepError("stt", "speech-to-text returned no usable text (see state/ai33_stt_task.json)", retry=False)
         (job / "script.txt").write_text(text.strip() + "\n", encoding="utf-8")
     return {"script": str(job / "script.txt"), "kept_user_script": bool(keep),
+            "script_match": None if match is None else round(match, 3),
+            "script_mismatch": match is not None and match < 0.75,
             "words": len((job / "script.txt").read_text(encoding="utf-8").split()), "duration": round(p["duration"], 2),
             "timing": timing or "none (scenes will be timed by word count)", "stt_fields": sorted(md.keys())}
 

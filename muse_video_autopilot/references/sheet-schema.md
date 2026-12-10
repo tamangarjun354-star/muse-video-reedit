@@ -29,7 +29,7 @@ One Google Sheet controls everything. **`sheet_schema.json` is the exact definit
 ### The input cases
 | Script | Audio | What happens |
 |---|---|---|
-| any | any | **Video set:** your ready video is re-edited. Its sound is kept; AI33 speech-to-text times the words (a given Script is kept as the text). Audio is ignored. |
+| any | any | **Video set:** your ready video is re-edited. Its sound is kept; AI33 speech-to-text times the words. A given Script is used as the text when it matches what the voice says (75% or more of its words); otherwise the voice's own words are used and Notes says so. Audio is ignored. |
 | – | – | Muse researches the title and writes the script, then AI33 voices it. |
 | ✓ | – | Muse cleans the script (no rewording), then AI33 voices it. |
 | – | ✓ | AI33 speech-to-text makes script.txt, and your audio is used as is. |
