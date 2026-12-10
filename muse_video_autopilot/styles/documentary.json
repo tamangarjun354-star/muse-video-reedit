@@ -1,0 +1,1190 @@
+{
+  "name": "documentary",
+  "label": "Documentary",
+  "description": "The one style. A cinematic documentary whose look is re-drawn for every video: each video gets its own recipe (palette, fonts, grade, transitions, grain, text animations, shot treatments) picked from the pools below and saved as recipe.json, and every shot gets a treatment that fits it (plain or drifting video, Ken Burns, light-table print, archive print, newsreel film, tilt-shift aerial).",
+  "pace": {
+    "min_shot_s": 3,
+    "max_shot_s": 5.5
+  },
+  "video_share": 0.75,
+  "sources": [
+    "pexels",
+    "pixabay",
+    "wikimedia",
+    "openverse",
+    "archive",
+    "nasa"
+  ],
+  "grade": {
+    "contrast": 1.06,
+    "brightness": 0.0,
+    "saturation": 1.02,
+    "gamma": 1.0,
+    "sepia": 0,
+    "grain": 3,
+    "vignette": 0.33,
+    "extra": ""
+  },
+  "letterbox": 0,
+  "motion": {
+    "zoom": 0.07,
+    "pan": true
+  },
+  "transitions": {
+    "scene": [
+      [
+        "light_leak",
+        2
+      ],
+      [
+        "whip",
+        2
+      ],
+      [
+        "fade",
+        2
+      ],
+      [
+        "zoom_punch",
+        1
+      ]
+    ],
+    "shot": [
+      [
+        "cut",
+        4
+      ],
+      [
+        "whip",
+        1
+      ]
+    ],
+    "dur": 0.3
+  },
+  "leak_palette": [
+    [
+      255,
+      220,
+      170
+    ],
+    [
+      255,
+      255,
+      255
+    ],
+    [
+      255,
+      180,
+      120
+    ]
+  ],
+  "captions_default": "keywords",
+  "intro": {
+    "dur": 4.0,
+    "sub": ""
+  },
+  "chapter_dur": 3.0,
+  "kind_map": {
+    "year": "date_stamp",
+    "date": "date_stamp",
+    "place": "date_stamp",
+    "name": "lower_third",
+    "number": "counter",
+    "keyword": "slide_up",
+    "fact": "highlight",
+    "quote": "quote"
+  },
+  "gfx": {
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 96,
+    "color": "#FFFFFF",
+    "accent": "#4CC9F0",
+    "uppercase": true,
+    "shadow": {
+      "blur": 16,
+      "offset": [
+        0,
+        6
+      ],
+      "alpha": 0.8
+    },
+    "position": "lower_left",
+    "show_s": 2.8,
+    "in_s": 0.35,
+    "out_s": 0.25,
+    "positions": {
+      "slide_up": "lower_left",
+      "highlight": "lower_left",
+      "pop": "lower_left",
+      "date_stamp": "top_left",
+      "typewriter": "top_left",
+      "counter": "center"
+    },
+    "stamp_font": "Inter.ttf",
+    "stamp_box": {
+      "color": "#0A1A2F",
+      "alpha": 0.88,
+      "radius": 4,
+      "pad": [
+        22,
+        10
+      ]
+    },
+    "lower_third": {
+      "font": "Inter.ttf",
+      "weight": "ExtraBold",
+      "size": 56,
+      "bar": "#0A1A2F",
+      "bar_alpha": 0.9,
+      "color": "#FFFFFF",
+      "sub_font": "Inter.ttf",
+      "sub_weight": "Medium",
+      "sub_size": 34,
+      "sub_color": "#9BE3FF"
+    },
+    "caption": {
+      "font": "Inter.ttf",
+      "weight": "Bold",
+      "size": 52,
+      "color": "#FFFFFF",
+      "hl_color": "#4CC9F0",
+      "box": {
+        "color": "#000000",
+        "alpha": 0.45,
+        "radius": 10
+      },
+      "max_words": 6,
+      "stroke": 2
+    },
+    "title_card": {
+      "font": "Oswald.ttf",
+      "weight": "Bold",
+      "size": 112,
+      "uppercase": true,
+      "dim_alpha": 0.55,
+      "sub_font": "Inter.ttf",
+      "sub_size": 36
+    },
+    "quote": {
+      "font": "Inter.ttf",
+      "weight": "SemiBold",
+      "size": 54,
+      "card": "#0A1A2F",
+      "card_alpha": 0.82
+    },
+    "layout": {
+      "display_font": "Oswald.ttf",
+      "body_font": "Inter.ttf"
+    }
+  },
+  "sfx_map": {
+    "light_leak": [
+      "whoosh_soft",
+      -14
+    ],
+    "film_burn": [
+      "whoosh_soft",
+      -14
+    ],
+    "whip": [
+      "whoosh",
+      -12
+    ],
+    "zoom_punch": [
+      "hit",
+      -15
+    ],
+    "text_date_stamp": [
+      "type",
+      -18
+    ],
+    "text_lower_third": [
+      "swipe",
+      -16
+    ],
+    "text_counter": [
+      "tick",
+      -16
+    ],
+    "text_slide_up": [
+      "swipe",
+      -18
+    ],
+    "text_highlight": [
+      "swipe",
+      -17
+    ],
+    "text_quote": [
+      "paper",
+      -15
+    ],
+    "text_title": [
+      "riser",
+      -11
+    ],
+    "text_chapter": [
+      "hit_soft",
+      -10
+    ],
+    "text_list_item": [
+      "hit_soft",
+      -14
+    ],
+    "text_stat": [
+      "tick",
+      -15
+    ]
+  },
+  "music": {
+    "mood_prompt": "cinematic documentary score, curious and warm, soft piano, strings and light percussion, no vocals",
+    "volume_db": -21
+  },
+  "ai_image_prompt": "Photorealistic documentary photograph, natural light, real everyday life, no text, no logos:",
+  "layout_hint": "Pick by what the line does: list for each numbered item of a listicle (n in order); frame to look closely at one object, person or place (kicker = place, year or role); stat for every striking figure; split for comparisons (then/now, country vs country); bullets for kits, steps and rules; quote for sourced words of real people.",
+  "planner_hint": "Show the real thing being described: the place, the object, the people doing it, the era. Name places and objects precisely and include the country ('Japanese kotatsu table', 'Hokkaido street heavy snow'). History lines: archive photos and films. text_type: place for cities/regions, year/date for every date, number for every figure, name for people or organisations (pop_sub = role), fact for the key claim of a section, keyword for an invention's or idea's name. Videos over 6 minutes: chapters every 3-5 minutes.",
+  "variety": {
+    "_note": "render.py / plan.py pick one entry from each pool per video, seeded by the video ID (recipe.json in the job folder). Muse may override any shot's treatment with scene.treatment in plan.json.",
+    "palettes": [
+      {
+        "name": "ice",
+        "accent": "#4CC9F0",
+        "dark": "#0A1A2F",
+        "soft": "#9BE3FF",
+        "leak": [
+          [
+            170,
+            225,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            120,
+            200,
+            255
+          ]
+        ]
+      },
+      {
+        "name": "amber",
+        "accent": "#FFB000",
+        "dark": "#1A1208",
+        "soft": "#FFE0A3",
+        "leak": [
+          [
+            255,
+            210,
+            140
+          ],
+          [
+            255,
+            240,
+            210
+          ],
+          [
+            255,
+            170,
+            90
+          ]
+        ]
+      },
+      {
+        "name": "crimson",
+        "accent": "#E63946",
+        "dark": "#140A0B",
+        "soft": "#FFB3B8",
+        "leak": [
+          [
+            255,
+            150,
+            130
+          ],
+          [
+            255,
+            220,
+            200
+          ],
+          [
+            230,
+            90,
+            80
+          ]
+        ]
+      },
+      {
+        "name": "gold",
+        "accent": "#D4AF37",
+        "dark": "#12100A",
+        "soft": "#F1DFA0",
+        "leak": [
+          [
+            255,
+            215,
+            150
+          ],
+          [
+            255,
+            245,
+            220
+          ],
+          [
+            230,
+            180,
+            100
+          ]
+        ]
+      },
+      {
+        "name": "mint",
+        "accent": "#2EC4B6",
+        "dark": "#08201E",
+        "soft": "#A8EDE6",
+        "leak": [
+          [
+            180,
+            255,
+            240
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            120,
+            220,
+            210
+          ]
+        ]
+      },
+      {
+        "name": "paper",
+        "accent": "#F2E8CF",
+        "dark": "#1B1A17",
+        "soft": "#D9CFB8",
+        "leak": [
+          [
+            255,
+            235,
+            200
+          ],
+          [
+            255,
+            250,
+            240
+          ],
+          [
+            240,
+            210,
+            170
+          ]
+        ]
+      },
+      {
+        "name": "ember",
+        "accent": "#FF7A00",
+        "dark": "#10141A",
+        "soft": "#FFC28A",
+        "leak": [
+          [
+            255,
+            180,
+            100
+          ],
+          [
+            255,
+            230,
+            190
+          ],
+          [
+            255,
+            140,
+            60
+          ]
+        ]
+      },
+      {
+        "name": "lime",
+        "accent": "#C6F432",
+        "dark": "#0E1208",
+        "soft": "#E7FA9E",
+        "leak": [
+          [
+            230,
+            255,
+            170
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            200,
+            240,
+            120
+          ]
+        ]
+      }
+    ],
+    "fonts": [
+      {
+        "name": "condensed",
+        "display": "Oswald.ttf",
+        "weight": "Bold",
+        "uppercase": true,
+        "size": 96
+      },
+      {
+        "name": "poster",
+        "display": "BebasNeue-Regular.ttf",
+        "weight": null,
+        "uppercase": true,
+        "size": 112
+      },
+      {
+        "name": "impact",
+        "display": "Anton-Regular.ttf",
+        "weight": null,
+        "uppercase": true,
+        "size": 94
+      },
+      {
+        "name": "heavy",
+        "display": "ArchivoBlack-Regular.ttf",
+        "weight": null,
+        "uppercase": true,
+        "size": 80
+      },
+      {
+        "name": "serif",
+        "display": "DMSerifDisplay-Regular.ttf",
+        "weight": null,
+        "uppercase": false,
+        "size": 96
+      },
+      {
+        "name": "classic",
+        "display": "PlayfairDisplay.ttf",
+        "weight": "Bold",
+        "uppercase": false,
+        "size": 92
+      },
+      {
+        "name": "geometric",
+        "display": "Montserrat.ttf",
+        "weight": "ExtraBold",
+        "uppercase": true,
+        "size": 82
+      },
+      {
+        "name": "grotesk",
+        "display": "SpaceGrotesk.ttf",
+        "weight": "Bold",
+        "uppercase": false,
+        "size": 96
+      },
+      {
+        "name": "editorial",
+        "display": "InstrumentSerif-Regular.ttf",
+        "weight": null,
+        "uppercase": false,
+        "size": 116
+      }
+    ],
+    "grades": [
+      {
+        "name": "neutral",
+        "contrast": 1.06,
+        "brightness": 0.0,
+        "saturation": 1.02,
+        "gamma": 1.0,
+        "sepia": 0,
+        "extra": ""
+      },
+      {
+        "name": "warm",
+        "contrast": 1.07,
+        "brightness": 0.0,
+        "saturation": 1.05,
+        "gamma": 1.0,
+        "sepia": 0.06,
+        "extra": "colorbalance=rs=0.04:bs=-0.04:rh=0.03:bh=-0.03"
+      },
+      {
+        "name": "cool",
+        "contrast": 1.08,
+        "brightness": -0.01,
+        "saturation": 1.0,
+        "gamma": 1.0,
+        "sepia": 0,
+        "extra": "colorbalance=rs=-0.04:bs=0.05:rh=0.03:bh=-0.03"
+      },
+      {
+        "name": "teal_orange",
+        "contrast": 1.1,
+        "brightness": -0.01,
+        "saturation": 1.08,
+        "gamma": 1.0,
+        "sepia": 0,
+        "extra": "colorbalance=rs=-0.06:gs=0.01:bs=0.07:rh=0.07:gh=0.01:bh=-0.06"
+      },
+      {
+        "name": "faded_film",
+        "contrast": 0.96,
+        "brightness": 0.02,
+        "saturation": 0.88,
+        "gamma": 1.04,
+        "sepia": 0.08,
+        "extra": "curves=all='0/0.06 1/0.95'"
+      },
+      {
+        "name": "rich",
+        "contrast": 1.12,
+        "brightness": -0.02,
+        "saturation": 1.12,
+        "gamma": 0.98,
+        "sepia": 0,
+        "extra": ""
+      },
+      {
+        "name": "bleach",
+        "contrast": 1.16,
+        "brightness": -0.01,
+        "saturation": 0.72,
+        "gamma": 1.0,
+        "sepia": 0,
+        "extra": ""
+      }
+    ],
+    "transitions": [
+      {
+        "name": "calm",
+        "scene": [
+          [
+            "fade",
+            3
+          ],
+          [
+            "light_leak",
+            2
+          ],
+          [
+            "cut",
+            1
+          ]
+        ],
+        "shot": [
+          [
+            "cut",
+            6
+          ],
+          [
+            "fade",
+            1
+          ],
+          [
+            "blur",
+            1
+          ]
+        ],
+        "dur": 0.4
+      },
+      {
+        "name": "dynamic",
+        "scene": [
+          [
+            "whip",
+            3
+          ],
+          [
+            "zoom_punch",
+            2
+          ],
+          [
+            "light_leak",
+            1
+          ]
+        ],
+        "shot": [
+          [
+            "cut",
+            4
+          ],
+          [
+            "whip",
+            1
+          ]
+        ],
+        "dur": 0.28
+      },
+      {
+        "name": "film",
+        "scene": [
+          [
+            "film_burn",
+            2
+          ],
+          [
+            "light_leak",
+            2
+          ],
+          [
+            "fade",
+            2
+          ],
+          [
+            "dip",
+            1
+          ]
+        ],
+        "shot": [
+          [
+            "cut",
+            5
+          ],
+          [
+            "fade",
+            1
+          ]
+        ],
+        "dur": 0.4
+      },
+      {
+        "name": "clean",
+        "scene": [
+          [
+            "fade",
+            2
+          ],
+          [
+            "whip",
+            1
+          ],
+          [
+            "cut",
+            2
+          ]
+        ],
+        "shot": [
+          [
+            "cut",
+            7
+          ]
+        ],
+        "dur": 0.3
+      },
+      {
+        "name": "punchy",
+        "scene": [
+          [
+            "zoom_punch",
+            2
+          ],
+          [
+            "flash",
+            1
+          ],
+          [
+            "whip",
+            2
+          ]
+        ],
+        "shot": [
+          [
+            "cut",
+            4
+          ],
+          [
+            "zoom_punch",
+            1
+          ]
+        ],
+        "dur": 0.25
+      },
+      {
+        "name": "shapes",
+        "scene": [
+          [
+            "iris",
+            2
+          ],
+          [
+            "wipe_diag",
+            2
+          ],
+          [
+            "dip",
+            1
+          ]
+        ],
+        "shot": [
+          [
+            "cut",
+            6
+          ],
+          [
+            "blur",
+            1
+          ]
+        ],
+        "dur": 0.35
+      },
+      {
+        "name": "editorial",
+        "scene": [
+          [
+            "brush",
+            2
+          ],
+          [
+            "bars",
+            1
+          ],
+          [
+            "fade",
+            2
+          ]
+        ],
+        "shot": [
+          [
+            "cut",
+            6
+          ],
+          [
+            "dip",
+            1
+          ]
+        ],
+        "dur": 0.35
+      },
+      {
+        "name": "modern",
+        "scene": [
+          [
+            "wipe_diag",
+            2
+          ],
+          [
+            "whip",
+            2
+          ],
+          [
+            "light_leak",
+            1
+          ]
+        ],
+        "shot": [
+          [
+            "cut",
+            5
+          ],
+          [
+            "blur",
+            1
+          ]
+        ],
+        "dur": 0.3
+      }
+    ],
+    "texture": [
+      {
+        "name": "clean",
+        "grain": 0,
+        "vignette": 0.25
+      },
+      {
+        "name": "light",
+        "grain": 3,
+        "vignette": 0.33
+      },
+      {
+        "name": "filmic",
+        "grain": 6,
+        "vignette": 0.42
+      }
+    ],
+    "text_kinds": [
+      {
+        "name": "slide",
+        "keyword": "slide_up",
+        "fact": "highlight",
+        "place": "date_stamp",
+        "year": "date_stamp",
+        "date": "date_stamp"
+      },
+      {
+        "name": "pop",
+        "keyword": "pop",
+        "fact": "highlight",
+        "place": "lower_third",
+        "year": "date_stamp",
+        "date": "date_stamp"
+      },
+      {
+        "name": "typed",
+        "keyword": "slide_up",
+        "fact": "slide_up",
+        "place": "typewriter",
+        "year": "typewriter",
+        "date": "typewriter"
+      },
+      {
+        "name": "marker",
+        "keyword": "highlight",
+        "fact": "highlight",
+        "place": "date_stamp",
+        "year": "date_stamp",
+        "date": "date_stamp"
+      }
+    ],
+    "placement": [
+      {
+        "name": "lower_left",
+        "slide_up": "lower_left",
+        "highlight": "lower_left",
+        "pop": "lower_left",
+        "counter": "center"
+      },
+      {
+        "name": "lower_center",
+        "slide_up": "lower_center",
+        "highlight": "lower_center",
+        "pop": "lower_center",
+        "counter": "center"
+      },
+      {
+        "name": "mid_left",
+        "slide_up": "mid_left",
+        "highlight": "mid_left",
+        "pop": "mid_left",
+        "counter": "mid_left"
+      }
+    ],
+    "treatments": {
+      "still": [
+        [
+          "kenburns",
+          6
+        ],
+        [
+          "lighttable",
+          2
+        ],
+        [
+          "archive_print",
+          1
+        ]
+      ],
+      "video": [
+        [
+          "plain",
+          5
+        ],
+        [
+          "drift",
+          3
+        ]
+      ],
+      "aerial_video": [
+        [
+          "tilt_shift",
+          2
+        ],
+        [
+          "drift",
+          2
+        ],
+        [
+          "plain",
+          1
+        ]
+      ],
+      "archive_film": [
+        [
+          "newsreel",
+          1
+        ]
+      ]
+    },
+    "music_moods": [
+      "cinematic documentary score, curious and warm, soft piano, strings and light percussion, no vocals",
+      "modern documentary underscore, steady pulse, felt piano and soft synth pads, hopeful, no vocals",
+      "atmospheric documentary score, slow strings and ambient textures, reflective, no vocals",
+      "light investigative documentary score, plucked strings, subtle percussion, curious, no vocals",
+      "warm acoustic documentary score, guitar and cello, gentle and human, no vocals"
+    ],
+    "pacing": [
+      {
+        "name": "calm"
+      },
+      {
+        "name": "medium"
+      },
+      {
+        "name": "punchy"
+      }
+    ],
+    "type_pairs": [
+      {
+        "name": "editorial",
+        "accent_font": "InstrumentSerif-Italic.ttf",
+        "accent_weight": null,
+        "accent_k": 1.12,
+        "accent_case": "lower",
+        "body_font": "Inter.ttf",
+        "body_weight": "SemiBold"
+      },
+      {
+        "name": "hand",
+        "accent_font": "Caveat.ttf",
+        "accent_weight": "Bold",
+        "accent_k": 1.25,
+        "accent_case": "lower",
+        "body_font": "SpaceGrotesk.ttf",
+        "body_weight": "Medium"
+      },
+      {
+        "name": "classic",
+        "accent_font": "PlayfairDisplay-Italic.ttf",
+        "accent_weight": "SemiBold Italic",
+        "accent_k": 1.0,
+        "accent_case": "as_is",
+        "body_font": "Inter.ttf",
+        "body_weight": "Medium"
+      },
+      {
+        "name": "elegant",
+        "accent_font": "CormorantGaramond-Italic.ttf",
+        "accent_weight": "SemiBold Italic",
+        "accent_k": 1.18,
+        "accent_case": "lower",
+        "body_font": "Montserrat.ttf",
+        "body_weight": "Medium"
+      },
+      {
+        "name": "marker",
+        "accent_font": "Kalam-Bold.ttf",
+        "accent_weight": null,
+        "accent_k": 1.05,
+        "accent_case": "as_is",
+        "body_font": "Inter.ttf",
+        "body_weight": "SemiBold"
+      },
+      {
+        "name": "mono",
+        "accent_font": "IBMPlexMono-Medium.ttf",
+        "accent_weight": null,
+        "accent_k": 0.86,
+        "accent_case": "upper",
+        "body_font": "SpaceGrotesk.ttf",
+        "body_weight": "Medium"
+      },
+      {
+        "name": "heavy",
+        "accent_font": "Montserrat.ttf",
+        "accent_weight": "Black",
+        "accent_k": 0.95,
+        "accent_case": "upper",
+        "body_font": "Montserrat.ttf",
+        "body_weight": "Medium"
+      }
+    ],
+    "text_sets": [
+      {
+        "name": "editorial",
+        "effects": [
+          "word_stagger",
+          "mask_rise",
+          "underline_draw",
+          "big_small",
+          "tracking_in",
+          "bar_reveal"
+        ]
+      },
+      {
+        "name": "bold",
+        "effects": [
+          "box_stack",
+          "outline_stack",
+          "bar_reveal",
+          "big_small",
+          "brush_marker",
+          "pop"
+        ]
+      },
+      {
+        "name": "hand",
+        "effects": [
+          "underline_draw",
+          "circle_draw",
+          "brush_marker",
+          "word_stagger",
+          "slide_up",
+          "big_small"
+        ]
+      },
+      {
+        "name": "cinematic",
+        "effects": [
+          "tracking_in",
+          "glow_type",
+          "mask_rise",
+          "word_stagger",
+          "outline_stack",
+          "highlight"
+        ]
+      },
+      {
+        "name": "news",
+        "effects": [
+          "bar_reveal",
+          "box_stack",
+          "mask_rise",
+          "underline_draw",
+          "highlight",
+          "tracking_in"
+        ]
+      }
+    ],
+    "_note_v5": "v5: pacing (calm / medium / punchy shot lengths, plan.json 'pacing' may override), type_pairs (the accent and body fonts next to the display font) and text_sets (the 6 text effects a video rotates through for key words) are drawn per video like the other pools.",
+    "frame_sets": [
+      {
+        "name": "print",
+        "styles": [
+          "polaroid",
+          "clean",
+          "taped",
+          "stack"
+        ]
+      },
+      {
+        "name": "modern",
+        "styles": [
+          "card",
+          "outline",
+          "clean",
+          "film"
+        ]
+      },
+      {
+        "name": "craft",
+        "styles": [
+          "torn",
+          "taped",
+          "polaroid",
+          "stack"
+        ]
+      },
+      {
+        "name": "cinema",
+        "styles": [
+          "film",
+          "card",
+          "outline",
+          "polaroid"
+        ]
+      },
+      {
+        "name": "mixed",
+        "styles": [
+          "outline",
+          "torn",
+          "card",
+          "taped"
+        ]
+      }
+    ],
+    "split_sets": [
+      {
+        "name": "classic",
+        "kinds": [
+          "vertical",
+          "wipe",
+          "diagonal"
+        ]
+      },
+      {
+        "name": "dynamic",
+        "kinds": [
+          "diagonal",
+          "pip",
+          "wipe"
+        ]
+      },
+      {
+        "name": "inset",
+        "kinds": [
+          "pip",
+          "vertical",
+          "diagonal"
+        ]
+      }
+    ],
+    "card_sets": [
+      {
+        "name": "classic",
+        "chapter": "base",
+        "title": "base",
+        "stat": "base",
+        "list_item": "base",
+        "lower_third": "base",
+        "quote": "base"
+      },
+      {
+        "name": "bold",
+        "chapter": "band",
+        "title": "words",
+        "stat": "stamp",
+        "list_item": "tab",
+        "lower_third": "tag",
+        "quote": "base"
+      },
+      {
+        "name": "editorial",
+        "chapter": "number",
+        "title": "side",
+        "stat": "ring",
+        "list_item": "circle",
+        "lower_third": "line",
+        "quote": "editorial"
+      },
+      {
+        "name": "modern",
+        "chapter": "number",
+        "title": "words",
+        "stat": "bar",
+        "list_item": "circle",
+        "lower_third": "tag",
+        "quote": "editorial"
+      },
+      {
+        "name": "magazine",
+        "chapter": "band",
+        "title": "side",
+        "stat": "ring",
+        "list_item": "tab",
+        "lower_third": "line",
+        "quote": "editorial"
+      }
+    ],
+    "overlays": [
+      {
+        "name": "none"
+      },
+      {
+        "name": "dust"
+      },
+      {
+        "name": "paper"
+      },
+      {
+        "name": "halation"
+      }
+    ]
+  }
+}

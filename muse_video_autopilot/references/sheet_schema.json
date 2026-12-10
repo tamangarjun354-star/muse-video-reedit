@@ -1,0 +1,426 @@
+{
+  "version": 4,
+  "spreadsheet_title": "Video Autopilot",
+  "tabs": {
+    "Videos": {
+      "columns": [
+        {
+          "name": "ID",
+          "who": "muse"
+        },
+        {
+          "name": "Title",
+          "who": "user",
+          "required": true
+        },
+        {
+          "name": "Script",
+          "who": "user"
+        },
+        {
+          "name": "Audio",
+          "who": "user"
+        },
+        {
+          "name": "Video",
+          "who": "user"
+        },
+        {
+          "name": "Style",
+          "who": "user",
+          "dropdown": "Styles!A2:A"
+        },
+        {
+          "name": "Minutes",
+          "who": "user"
+        },
+        {
+          "name": "Visuals",
+          "who": "user",
+          "dropdown": [
+            "mixed",
+            "stock",
+            "archive",
+            "ai33_image",
+            "muse_image",
+            "muse_video"
+          ]
+        },
+        {
+          "name": "Music",
+          "who": "user",
+          "dropdown": [
+            "none",
+            "ai33",
+            "drive_folder",
+            "muse"
+          ]
+        },
+        {
+          "name": "SFX",
+          "who": "user",
+          "dropdown": [
+            "on",
+            "off"
+          ]
+        },
+        {
+          "name": "Captions",
+          "who": "user",
+          "dropdown": [
+            "style",
+            "none",
+            "keywords",
+            "kinetic",
+            "full"
+          ]
+        },
+        {
+          "name": "Voice ID",
+          "who": "user"
+        },
+        {
+          "name": "Status",
+          "who": "muse",
+          "dropdown": [
+            "NEW",
+            "RUNNING",
+            "DONE",
+            "ERROR",
+            "FAILED",
+            "SKIP",
+            "REDO"
+          ]
+        },
+        {
+          "name": "Step",
+          "who": "muse"
+        },
+        {
+          "name": "Attempts",
+          "who": "muse"
+        },
+        {
+          "name": "Error",
+          "who": "muse"
+        },
+        {
+          "name": "Script File",
+          "who": "muse"
+        },
+        {
+          "name": "Video Link",
+          "who": "muse"
+        },
+        {
+          "name": "Folder Link",
+          "who": "muse"
+        },
+        {
+          "name": "Duration",
+          "who": "muse"
+        },
+        {
+          "name": "Updated At",
+          "who": "muse"
+        },
+        {
+          "name": "Notes",
+          "who": "user"
+        },
+        {
+          "name": "Sources",
+          "who": "user"
+        },
+        {
+          "name": "Footage Links",
+          "who": "user"
+        },
+        {
+          "name": "Quality",
+          "who": "muse"
+        }
+      ]
+    },
+    "Settings": {
+      "columns": [
+        {
+          "name": "Key"
+        },
+        {
+          "name": "Value"
+        },
+        {
+          "name": "Help"
+        }
+      ],
+      "rows": [
+        [
+          "voice_id",
+          "",
+          "AI33 voice ID with its provider prefix, e.g. elevenlabs_... (required)"
+        ],
+        [
+          "voice_speed",
+          "1.0",
+          "0.5-1.5"
+        ],
+        [
+          "default_style",
+          "documentary",
+          "the one style; each video gets its own look (recipe.json). Old names still work"
+        ],
+        [
+          "default_minutes",
+          "10",
+          "target length for scripts Muse writes"
+        ],
+        [
+          "default_visuals",
+          "mixed",
+          "mixed | stock | archive | ai33_image | muse_image | muse_video"
+        ],
+        [
+          "default_music",
+          "none",
+          "none | ai33 | drive_folder | muse"
+        ],
+        [
+          "default_sources",
+          "",
+          "blank = from Visuals. Or a comma list of: pexels, pixabay, wikimedia, openverse, archive, nasa, own, ai33_image. Real footage only: pexels,pixabay,wikimedia,openverse,archive,nasa,own. Own clips only: own"
+        ],
+        [
+          "music_volume_db",
+          "",
+          "blank = the style's level; e.g. -18 louder, -24 quieter"
+        ],
+        [
+          "music_folder",
+          "",
+          "Drive folder link with your own music (for drive_folder)"
+        ],
+        [
+          "default_sfx",
+          "on",
+          "on | off: sound effects on transitions and text"
+        ],
+        [
+          "sfx_volume_db",
+          "-6",
+          "sound effects level: -6 default, -10 quieter, 0 louder"
+        ],
+        [
+          "sfx_density",
+          "low",
+          "low (scene changes and big cards only, at most one every 6 s) | medium | high (every cut and text)"
+        ],
+        [
+          "sfx_source",
+          "ai33",
+          "ai33 (made once with AI33, best) | builtin (synthesised, free)"
+        ],
+        [
+          "default_captions",
+          "style",
+          "style | none | keywords | kinetic | full"
+        ],
+        [
+          "intro_card",
+          "on",
+          "on | off: animated title card at the start"
+        ],
+        [
+          "chapter_cards",
+          "on",
+          "on | off: chapter cards for long videos"
+        ],
+        [
+          "footage_ranking",
+          "on",
+          "on: Muse looks at candidate footage and picks the best | off: automatic"
+        ],
+        [
+          "candidates_per_shot",
+          "4",
+          "2-6 candidates per shot for the ranking"
+        ],
+        [
+          "output_folder",
+          "",
+          "set by Setup"
+        ],
+        [
+          "language",
+          "English",
+          "script language"
+        ],
+        [
+          "channel_notes",
+          "",
+          "audience, tone and rules for every script"
+        ],
+        [
+          "max_videos_per_run",
+          "2",
+          "upper limit per run"
+        ],
+        [
+          "ai_images_max_per_video",
+          "10",
+          "spending cap for ai33_image"
+        ],
+        [
+          "pc_relay",
+          "off",
+          "on: a video over 1 GB goes to Drive in 500 MB pieces and your always-on PC joins them back into the full video (pc_relay folder on GitHub; needs Google Drive for desktop signed in to this sheet's account) | off: big videos are shrunk to fit"
+        ],
+        [
+          "auto_update",
+          "on",
+          "on: each run installs the newest skill from GitHub (rolls back if its selftest fails)"
+        ],
+        [
+          "update_channel",
+          "stable",
+          "stable: only versions that have made a real test video (recommended) | main: the newest work, untested"
+        ],
+        [
+          "run_lock",
+          "",
+          "managed: do not edit"
+        ],
+        [
+          "last_run",
+          "",
+          "managed"
+        ],
+        [
+          "render_speed",
+          "",
+          "managed: measured by the selftest"
+        ],
+        [
+          "skill_version",
+          "",
+          "managed: installed GitHub commit"
+        ],
+        [
+          "schema_version",
+          "4",
+          "managed"
+        ]
+      ]
+    },
+    "Dashboard": {
+      "first": true,
+      "columns": [
+        {
+          "name": "Item"
+        },
+        {
+          "name": "Value"
+        }
+      ],
+      "rows": [
+        [
+          "Run status",
+          "idle | running since <time> | stopped: <reason>"
+        ],
+        [
+          "Now making",
+          "<ID> - <Title>"
+        ],
+        [
+          "Current step",
+          "<step> (step n of 10)"
+        ],
+        [
+          "Progress",
+          "<render shots done>/<total> - about <eta> min left"
+        ],
+        [
+          "Queue (next)",
+          "<ID>, <ID>, ... in the order they will be made"
+        ],
+        [
+          "Waiting for next run",
+          "<IDs that did not fit in this run's time>"
+        ],
+        [
+          "Counts",
+          "NEW n | RUNNING n | DONE n | ERROR n | FAILED n | SKIP n"
+        ],
+        [
+          "Needs you",
+          "<FAILED rows and what to fix>, or 'nothing'"
+        ],
+        [
+          "Recent problems",
+          "<last 5: time - ID - step - error - what was done>"
+        ],
+        [
+          "Last run",
+          "<copy of Settings.last_run>"
+        ],
+        [
+          "Next scheduled runs",
+          "06:00 and 18:00 (<timezone>)"
+        ],
+        [
+          "AI33 credits",
+          "<balance at the last preflight>"
+        ],
+        [
+          "Skill version",
+          "<short sha> (auto-update on/off)"
+        ],
+        [
+          "Last quality",
+          "<ID>: <score>/100 - <fails or 'passed'>"
+        ],
+        [
+          "Updated",
+          "<ISO time>"
+        ]
+      ],
+      "note": "Muse rewrites column B (keep column A) at the start of a run, at every step change, and at the end. The second column of 'rows' is the format to fill."
+    },
+    "Styles": {
+      "columns": [
+        {
+          "name": "Name"
+        },
+        {
+          "name": "Label"
+        },
+        {
+          "name": "Description"
+        }
+      ]
+    },
+    "Log": {
+      "columns": [
+        {
+          "name": "Time"
+        },
+        {
+          "name": "ID"
+        },
+        {
+          "name": "Title"
+        },
+        {
+          "name": "Step"
+        },
+        {
+          "name": "Result"
+        },
+        {
+          "name": "Message"
+        }
+      ]
+    }
+  },
+  "migrate": "Add any missing tab, any missing column (at the end of the header row) and any missing Settings key (with its default and help). Never delete, rename or reorder anything the user has, and never overwrite a value the user set. Then refresh the Styles tab from styles/*.json and set schema_version."
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Animated map (the skill's own design). data: {theme, card:{title, country, places:[{name,lat,lon}], route}, world}
+     The camera eases from a wide view onto the country / places, the country is lit in the accent colour,
+     pins drop one by one with their names, and a route (if asked) draws itself between them.
+     Map data: Natural Earth 1:50m (public domain) via the world-atlas package. -->
+<script src="{{LIB_D3_ARRAY}}"></script>
+<script src="{{LIB_D3_GEO}}"></script>
+<script src="{{LIB_TOPOJSON}}"></script>
+<style>
+  html, body { margin: 0; background: transparent; }
+  canvas { display: block; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const FONTS = "{{FONTS}}";
+const W = 1920, H = 1080;
+const ctx = document.getElementById("c").getContext("2d");
+let S = {};
+
+const ease = (x) => { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); };
+const easeInOut = (x) => { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const mix = (a, b, k) => a + (b - a) * k;
+function hexA(hex, a) {
+  const h = hex.replace("#", ""); const n = parseInt(h, 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+async function loadFont(name, file) {
+  if (!file) return;
+  const f = new FontFace(name, `url(${FONTS}/${file})`);
+  await f.load(); document.fonts.add(f);
+}
+
+window.setup = async (d) => {
+  const th = d.theme || {};
+  await loadFont("Display", th.display || "Oswald.ttf");
+  await loadFont("Body", th.body || "Inter.ttf");
+  const countries = topojson.feature(d.world, d.world.objects.countries).features;
+  const card = d.card || {};
+  const target = card.country ? countries.find((f) => (f.properties.name || "").toLowerCase() === String(card.country).toLowerCase()) : null;
+  const places = (card.places || []).filter((p) => isFinite(p.lat) && isFinite(p.lon)).slice(0, 6);
+  // what the camera ends on: the places with room around them (at least ~9 x 6 degrees, so a region
+  // reads), else the country's main land (its largest polygons, not far-off islets), else the world
+  let focus;
+  if (places.length) {
+    const lons = places.map((p) => p.lon), lats = places.map((p) => p.lat);
+    const cx = (Math.min(...lons) + Math.max(...lons)) / 2, cy = (Math.min(...lats) + Math.max(...lats)) / 2;
+    const hw = Math.max(4.5, (Math.max(...lons) - Math.min(...lons)) / 2 * 1.5);
+    const hh = Math.max(3, (Math.max(...lats) - Math.min(...lats)) / 2 * 1.5);
+    focus = { type: "MultiPoint", coordinates: [[cx - hw, cy - hh], [cx + hw, cy + hh], [cx - hw, cy + hh], [cx + hw, cy - hh]] };
+  } else if (target) {
+    const polys = target.geometry.type === "MultiPolygon" ? target.geometry.coordinates : [target.geometry.coordinates];
+    const area = (pg) => d3.geoArea({ type: "Polygon", coordinates: pg });
+    const big = polys.map((pg) => [area(pg), pg]).sort((a, b) => b[0] - a[0]);
+    const keep = big.filter(([a]) => a >= big[0][0] * 0.02).map(([, pg]) => pg);
+    focus = { type: "MultiPolygon", coordinates: keep };
+  } else focus = { type: "Sphere" };
+  const end = d3.geoMercator().fitExtent([[W * 0.16, H * 0.2], [W * 0.84, H * 0.88]], focus);
+  const endScale = end.scale(), endCenter = end.invert([W / 2, H / 2]);
+  S = { th, countries, target, places, route: !!card.route && places.length > 1,
+        title: (card.title || card.country || "").toString(), endScale, endCenter,
+        startScale: endScale / 3.2, startCenter: [endCenter[0] - 8, endCenter[1] + 4] };
+  // when nothing moves any more: the renderer holds the last frame from here (saves most of the work)
+  window.SETTLE = Math.max(2.4, 1.6 + (places.length - 1) * 0.45 + 1.7, S.route ? 3.9 : 0);
+};
+window.OPAQUE = true;
+
+window.frame = (t) => {
+  const { th } = S;
+  const accent = th.accent || "#4CC9F0", dark = th.dark || "#0A1A2F", soft = th.soft || "#9BE3FF";
+  const k = easeInOut(t / 2.2);
+  const proj = d3.geoMercator().scale(mix(S.startScale, S.endScale, k))
+    .center([mix(S.startCenter[0], S.endCenter[0], k), mix(S.startCenter[1], S.endCenter[1], k)])
+    .translate([W / 2, H / 2]);
+  const path = d3.geoPath(proj, ctx);
+
+  // sea
+  const g = ctx.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, W * 0.75);
+  g.addColorStop(0, hexA(dark, 1)); g.addColorStop(1, "#050608");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // graticule
+  ctx.beginPath(); path(d3.geoGraticule10()); ctx.strokeStyle = "rgba(255,255,255,0.05)"; ctx.lineWidth = 1; ctx.stroke();
+  // land
+  for (const f of S.countries) {
+    if (f === S.target) continue;
+    ctx.beginPath(); path(f); ctx.fillStyle = "rgba(255,255,255,0.10)"; ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 0.8; ctx.stroke();
+  }
+  // the country, lit up
+  if (S.target) {
+    const a = ease((t - 0.9) / 1.2);
+    ctx.beginPath(); path(S.target);
+    ctx.fillStyle = hexA(accent, 0.12 + 0.22 * a); ctx.fill();
+    ctx.shadowColor = hexA(accent, 0.8 * a); ctx.shadowBlur = 18 * a;
+    ctx.strokeStyle = hexA(accent, 0.5 + 0.5 * a); ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+  // route, drawn as it travels
+  if (S.route) {
+    const r = ease((t - 2.2) / 1.6);
+    if (r > 0) {
+      const pts = S.places.map((p) => [p.lon, p.lat]);
+      const line = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const ip = d3.geoInterpolate(pts[i], pts[i + 1]);
+        for (let j = 0; j <= 40; j++) line.push(ip(j / 40));
+      }
+      const upto = Math.max(2, Math.floor(line.length * r));
+      ctx.beginPath(); path({ type: "LineString", coordinates: line.slice(0, upto) });
+      ctx.setLineDash([14, 10]); ctx.strokeStyle = soft; ctx.lineWidth = 4; ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+  // pins + names (a label that would overlap another moves to the left, then down)
+  const boxes = [];
+  S.places.forEach((p, i) => {
+    const t0 = 1.6 + i * 0.45, a = ease((t - t0) / 0.5);
+    if (a <= 0) return;
+    const [x, y] = proj([p.lon, p.lat]);
+    const ring = Math.min(1, (t - t0) / 1.2);   // one pulse, then still
+    if (ring < 1) {
+      ctx.beginPath(); ctx.arc(x, y, 10 + 34 * ring, 0, Math.PI * 2);
+      ctx.strokeStyle = hexA(accent, 0.6 * (1 - ring) * a); ctx.lineWidth = 3; ctx.stroke();
+    }
+    const drop = (1 - a) * 40;
+    ctx.beginPath(); ctx.arc(x, y - drop, 11, 0, Math.PI * 2);
+    ctx.fillStyle = accent; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+    // label box
+    const name = th.uppercase === false ? p.name : String(p.name).toUpperCase();
+    ctx.font = "600 34px Body";
+    const tw = ctx.measureText(name).width;
+    let bx = x + 26, by = y - 26 - drop;
+    const hit = (X, Y) => boxes.some((b) => X < b[2] && X + tw + 36 > b[0] && Y - 30 < b[3] && Y + 22 > b[1]);
+    if (hit(bx, by)) { bx = x - 26 - tw - 36; }
+    for (let k = 0; k < 6 && hit(bx, by); k++) by += 58;
+    boxes.push([bx, by - 30, bx + tw + 36, by + 22]);
+    const la = ease((t - t0 - 0.15) / 0.4);
+    ctx.globalAlpha = la;
+    ctx.fillStyle = hexA(dark, 0.88); ctx.fillRect(bx, by - 30, tw + 36, 52);
+    ctx.fillStyle = accent; ctx.fillRect(bx, by - 30, 6, 52);
+    ctx.fillStyle = "#ffffff"; ctx.fillText(name, bx + 20, by + 8);
+    ctx.globalAlpha = 1;
+  });
+  // title, top left
+  if (S.title) {
+    const a = ease((t - 0.3) / 0.6);
+    const title = th.uppercase === false ? S.title : S.title.toUpperCase();
+    ctx.globalAlpha = a;
+    ctx.fillStyle = accent; ctx.fillRect(110, 104, 64 * a, 6);
+    ctx.font = "84px Display"; ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = 16;
+    ctx.fillText(title, 110 + (1 - a) * 30, 200);
+    ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+  }
+  // fade out at the end is done by the edit's transition
+};
+</script></body></html>

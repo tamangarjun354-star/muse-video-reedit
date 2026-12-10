@@ -1,0 +1,13 @@
+{
+  "name": "muse-video-autopilot-motion",
+  "private": true,
+  "type": "module",
+  "description": "Renders the skill's own HTML motion graphics (map, chart, timeline) to transparent PNG frames with headless Chrome.",
+  "dependencies": {
+    "d3-array": "3.2.4",
+    "d3-geo": "3.1.1",
+    "puppeteer": "25.19.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

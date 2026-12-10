@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Animated timeline (the skill's own design). data: {theme, card:{title, events:[{year, label}], times:[s,...]}}
+     A line draws across; each event's dot, year and label appear in order (at `times` when the narration
+     reaches them, else evenly). The current event is lit in the accent colour. -->
+<style>html, body { margin: 0; background: transparent; } canvas { display: block; }</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const FONTS = "{{FONTS}}";
+const W = 1920, H = 1080;
+const ctx = document.getElementById("c").getContext("2d");
+let S = {};
+const ease = (x) => { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); };
+function hexA(hex, a) { const n = parseInt(hex.replace("#", ""), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; }
+async function loadFont(name, file) { if (!file) return; const f = new FontFace(name, `url(${FONTS}/${file})`); await f.load(); document.fonts.add(f); }
+function wrap(text, maxW) {
+  const words = String(text).split(/\s+/), lines = []; let cur = "";
+  for (const w of words) { const s = cur ? cur + " " + w : w; if (ctx.measureText(s).width <= maxW || !cur) cur = s; else { lines.push(cur); cur = w; } }
+  if (cur) lines.push(cur); return lines.slice(0, 3);
+}
+
+window.setup = async (d) => {
+  const th = d.theme || {};
+  await loadFont("Display", th.display || "Oswald.ttf");
+  await loadFont("Body", th.body || "Inter.ttf");
+  const c = d.card || {};
+  const ev = (c.events || []).slice(0, 6).map((e) => ({ year: String(e.year), label: String(e.label || "") }));
+  const times = (c.times && c.times.length === ev.length) ? c.times : ev.map((_, i) => 0.8 + i * 0.9);
+  S = { th, ev, times, title: String(c.title || "") };
+  window.SETTLE = Math.max(...times, 0) + 1.4;
+};
+window.OPAQUE = true;
+
+window.frame = (t) => {
+  const th = S.th, accent = th.accent || "#4CC9F0", dark = th.dark || "#0A1A2F";
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, hexA(dark, 1)); g.addColorStop(1, "#050608");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const title = th.uppercase === false ? S.title : S.title.toUpperCase();
+  ctx.globalAlpha = ease(t / 0.5);
+  ctx.fillStyle = accent; ctx.fillRect(140, 118, 64, 6);
+  ctx.fillStyle = "#fff"; ctx.font = "84px Display"; ctx.fillText(title, 140, 214);
+  ctx.globalAlpha = 1;
+  const n = S.ev.length, x0 = 200, x1 = W - 200, y = 600;
+  const xs = S.ev.map((_, i) => n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (n - 1));
+  // the line grows to the newest event
+  const shown = S.times.filter((tt) => t >= tt).length;
+  const target = shown ? xs[shown - 1] : x0;
+  const lineA = ease(t / 0.8);
+  ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(x0 - 60, y); ctx.lineTo(x0 - 60 + (x1 - x0 + 120) * lineA, y); ctx.stroke();
+  const prevT = shown ? S.times[shown - 1] : 0, prevX = shown > 1 ? xs[shown - 2] : x0;
+  const grow = shown ? prevX + (target - prevX) * ease((t - prevT) / 0.5) : x0;
+  ctx.strokeStyle = accent; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(grow, y); ctx.stroke();
+  const colW = Math.min(360, (x1 - x0) / Math.max(1, n - 1) - 30);
+  S.ev.forEach((e, i) => {
+    const a = ease((t - S.times[i]) / 0.5);
+    if (a <= 0) return;
+    const current = i === shown - 1;
+    ctx.globalAlpha = a;
+    ctx.beginPath(); ctx.arc(xs[i], y, current ? 16 : 12, 0, Math.PI * 2);
+    ctx.fillStyle = current ? accent : "#fff"; ctx.fill();
+    ctx.textAlign = "center";
+    ctx.font = "72px Display"; ctx.fillStyle = current ? accent : "#fff";
+    ctx.fillText(e.year, xs[i], y - 50 - (1 - a) * 20);
+    ctx.font = "500 32px Body"; ctx.fillStyle = current ? "#fff" : "rgba(255,255,255,0.7)";
+    wrap(e.label, colW).forEach((ln, k) => ctx.fillText(ln, xs[i], y + 70 + k * 42 + (1 - a) * 20));
+    ctx.textAlign = "left"; ctx.globalAlpha = 1;
+  });
+};
+</script></body></html>

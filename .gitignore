@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.env
+*.key
+jobs/
+*.part
+*.tmp
+.DS_Store
+node_modules/
+*.mp4
+dev_jobs/
+fxsheet.jpg
+fingerprints.json
+sfx_builtin/
+
+# pc_relay: local state on the PC
+pc_relay/relay.log
+pc_relay/relay.old.log
+pc_relay/relay.lock
+pc_relay/config.json
